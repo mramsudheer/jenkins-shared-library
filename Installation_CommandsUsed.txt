@@ -1,7 +1,7 @@
 https://github.com/mramsudheer/catalogue-unit-tests.git
 JENKINS MASTER
 ==============
-
+ (INSTALLED VIA SHELL SRCIPT)
 sudo curl -o /etc/yum.repos.d/jenkins.repo     https://pkg.jenkins.io/rpm-stable/jenkins.repo
 sudo dnf install fontconfig java-21-openjdk -y
 sudo dnf install jenkins -y
@@ -22,7 +22,7 @@ INSTALL PLUGINS
 5. SonarQube Scanner
 6. Rebuilder
 
-JENKINS AGENT
+JENKINS AGENT  (INSTALLED VIA SHELL SRCIPT)
 =============
 Create with 50GB and install java
 sudo dnf install fontconfig java-21-openjdk -y
@@ -37,12 +37,12 @@ sudo xfs_growfs /home
 sudo xfs_growfs /var
 df -hT
 
-# Install npm in agent
+# Install npm in agent  (INSTALLED VIA SHELL SRCIPT)
 dnf module disable nodejs -y
 dnf module enable nodejs:20 -y
 dnf install nodejs -y
 
-Install Docker in agent
+Install Docker in agent  (INSTALLED VIA SHELL SRCIPT)
 # Docker
 dnf -y install dnf-plugins-core
 dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
@@ -190,7 +190,6 @@ In Jenkins URL -> Settings -> System -> SonarQube servers -> SonarQube installat
     Server URL:http://<SonarQubePublicip>:90000
 Create a Credential:secret text with generated tocken abv(sonar-creds)
 
-
 ***********************************************************************************************  
 
 After build success, in SonarQube server url we can see roboshop-catalogue-unit-tests
@@ -224,7 +223,7 @@ http://<SonarQubePublicip>:90000
 Administration -> configurations-> webhooks
     Create -> Name: jenkins URL: http://<jenkinspublicip>:8080/sonarqube-webhook/
 
-INSTALL TRIVY in JENKINS AGENT
+INSTALL TRIVY in JENKINS AGENT  (INSTALLED VIA SHELL SRCIPT)
 ===========
 curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin v0.70.0
 in Agent
