@@ -36,17 +36,26 @@ def call(Map configMap){ /* This will be called from \catalogue-unit-tests\Jenki
             stage('Install Dependencies'){// VMs Scanning
                 steps{
                     script{
+                        /*
+                        npm install reads the \catalogue-unit-tests\package.json file in , 
+                        calculates the dependency tree, and downloads all required 
+                        open-source libraries into a newly created /home/ec2-user/jenkins-agent
+                         folder inside the virtual machine.
+                         */
                         sh """
                             npm install
                         """
                     }
                 }
             }
-            stage('Unit Tests'){//test cases are in \jenkins-shared-library\test
+            stage('Unit Tests'){//test cases are in \catalogue-unit-tests\test
                 steps{
                     script{
+                        /* When you run npm test, it looks inside the project's \catalogue-unit-tests\package.json file, 
+                        finds the "scripts" object, and executes whatever command is assigned 
+                        to the key "test". */
                         /*sh """
-                            npm test
+                            npm test 
                         """ */
                         def testResult = sh(script: 'npm test', returnStatus: true)
                         if (testResult != 0) {
